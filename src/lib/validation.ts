@@ -36,9 +36,9 @@ export function getUserFriendlyError(error: any): string {
 
 export const transactionSchema = z.object({
   description: z.string().trim().min(1, 'Descrição obrigatória').max(200, 'Máx. 200 caracteres'),
-  amount: z.number({ invalid_type_error: 'Valor inválido' }).positive('Valor deve ser positivo').max(999999999, 'Valor muito alto'),
+  amount: z.number({ error: 'Valor inválido' }).positive('Valor deve ser positivo').max(999999999, 'Valor muito alto'),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Data inválida'),
-  type: z.enum(['income', 'expense', 'transfer'], { required_error: 'Tipo obrigatório' }),
+  type: z.enum(['income', 'expense', 'transfer'], { error: 'Tipo obrigatório' }),
   category_id: z.string().max(100).optional().or(z.literal('')),
   account_id: z.string().max(100).optional().or(z.literal('')),
   card_id: z.string().max(100).optional().or(z.literal('')),
@@ -50,7 +50,7 @@ export const transactionSchema = z.object({
 
 export const categorySchema = z.object({
   name: z.string().trim().min(1, 'Nome obrigatório').max(100, 'Máx. 100 caracteres'),
-  type: z.enum(['expense', 'income'], { required_error: 'Tipo obrigatório' }),
+  type: z.enum(['expense', 'income'], { error: 'Tipo obrigatório' }),
   icon: z.string().max(50).optional(),
   color: z.string().max(20).optional(),
   percentage: z.number().min(0).max(100).optional(),
@@ -68,7 +68,7 @@ export const contactSchema = z.object({
 
 export const creditCardSchema = z.object({
   name: z.string().trim().min(1, 'Nome obrigatório').max(100, 'Máx. 100 caracteres'),
-  card_limit: z.number({ invalid_type_error: 'Limite inválido' }).positive('Limite deve ser positivo').max(999999999),
+  card_limit: z.number({ error: 'Limite inválido' }).positive('Limite deve ser positivo').max(999999999),
   closing_day: z.number().int().min(1, 'Dia inválido').max(31, 'Dia inválido'),
   due_day: z.number().int().min(1, 'Dia inválido').max(31, 'Dia inválido'),
 });
@@ -78,5 +78,5 @@ export const incomeSchema = z.object({
 });
 
 export const settleSchema = z.object({
-  amount: z.number({ invalid_type_error: 'Valor inválido' }).positive('Valor deve ser positivo').max(999999999),
+  amount: z.number({ error: 'Valor inválido' }).positive('Valor deve ser positivo').max(999999999),
 });

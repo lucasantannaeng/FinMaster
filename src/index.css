@@ -155,4 +155,11 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground;
   }
+
+  table th,
+  table td,
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
 }

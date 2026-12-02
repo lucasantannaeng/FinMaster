@@ -1,39 +1,36 @@
-# Task Plan — FinMaster Multiplataforma Independente
+# BLAST Protocol - Task Plan
 
-## Backlog Atômico
+## 6 Fronts of Compliance
 
-- [x] **Sprint 1: Desacoplamento da Lovable & Otimização do Vite**
-  - [x] Remover `lovable-tagger` de `package.json` e `vite.config.ts`.
-  - [x] Adicionar `base: './'` e `rollupOptions.output.manualChunks` em `vite.config.ts`.
-  - [x] Higienizar meta tags, canonicals e referências Lovable em `index.html`, `Auth.tsx`, `Install.tsx` e `Trust.tsx`.
-  - [x] Validar build estático limpo (`npm run build`).
+### Risco 1 — Verificação de Idade no Cadastro (ECA Digital & LGPD Art. 14)
+- [ ] Audit all projects for user registration/auth flows.
+- [ ] Implement date of birth collection with age calculation.
+- [ ] Block under 18 without parental consent (13-17 with verifiable consent).
+- [ ] Add unit tests for edge cases.
 
-- [x] **Sprint 2: Roteamento Híbrido & Autenticação Multiplataforma**
-  - [x] Migrar de `BrowserRouter` para `HashRouter` em `src/App.tsx`.
-  - [x] Implementar `src/services/authService.ts` com suporte unificado a Google OAuth (Electron loopback + Capacitor deep link + Web).
-  - [x] Integrar botão "Continuar com o Google" em `src/pages/Auth.tsx`.
-  - [x] Adicionar `NativeDeepLinkHandler` em `src/App.tsx` para interceptar retornos OAuth no Android.
+### Risco 2 — Fontes Self-Hosted (LGPD / Transferência Internacional de IP)
+- [ ] Identify external Google Fonts links.
+- [ ] Download woff2 files locally.
+- [ ] Replace with @font-face rules.
+- [ ] Verify build succeeds.
 
-- [x] **Sprint 3: Camada Desktop (.exe via Electron)**
-  - [x] Adicionar dependências `electron` e `electron-builder` em `package.json`.
-  - [x] Criar `electron/main.cjs` com gerenciamento de janelas, CORS headers e servidor loopback na porta 54321.
-  - [x] Criar `electron/preload.cjs` com context isolation e bridge segura `electronAPI`.
-  - [x] Configurar scripts e metadata de build no `package.json`.
-  - [x] Compilar `FinMaster.exe` x64 e calcular integridade SHA-256.
+### Risco 3 — Telemetria & Gravação de Sessão (LGPD Art. 7 e 18)
+- [ ] Detect telemetry SDKs (PostHog, Hotjar, Clarity, LogRocket).
+- [ ] Enforce maskAllInputs: true and blockClass.
+- [ ] Ensure SDK loads only after explicit opt-in.
+- [ ] Add consent banner integration.
 
-- [x] **Sprint 4: Camada Mobile (Android via Capacitor)**
-  - [x] Adicionar dependências `@capacitor/core`, `@capacitor/cli`, `@capacitor/android`, `@capacitor/app`, `@capacitor/browser`.
-  - [x] Criar `capacitor.config.ts` (`appId: com.autorais.finmaster`).
-  - [x] Inicializar projeto Android (`npx cap add android`) e sincronizar (`npm run android:sync`).
-  - [x] Injetar deep link intent-filter em `android/app/src/main/AndroidManifest.xml`.
+### Risco 4 — Compliance em E-mails de Marketing (CDC, Marco Civil e LGPD)
+- [ ] Create standardized email footer component.
+- [ ] Include 1-click unsubscribe, CNPJ, Razão Social, endereço físico.
+- [ ] Replace all marketing email templates.
 
-- [x] **Sprint 5: Sincronização Realtime & Persistência de Comprovantes**
-  - [x] Criar hook `useRealtimeSync` com Supabase Realtime nas tabelas `transactions`, `accounts`, `credit_cards` e `categories`.
-  - [x] Criar script/migração SQL `supabase_security_setup.sql` para coluna `receipt_url` e bucket `receipts`.
-  - [x] Criar `src/services/receiptService.ts` e integrar upload e botão de comprovante na listagem de transações.
+### Risco 5 — Transparência em Assinaturas Recorrentes (CDC Art. 31, 49 e Dec. 7.962/2013)
+- [ ] Front: display price, periodicity, renewal/cancellation policy near CTA.
+- [ ] Backend: idempotent job for pre-renewal notification (7 days).
+- [ ] Handle timezone, prevent duplicate sends.
 
-- [x] **Sprint 6: Validação, DoD & Registro de Bordo**
-  - [x] Executar suite de testes (`npm run test` com 10/10 aprovados).
-  - [x] Validar integridade física dos executáveis no disco.
-  - [x] Gerar `relatorio_versao_final_exe.md`.
-  - [x] Gravar entrada no `04_Logbook/Logbook.md` do Obsidian Vault.
+### Risco 6 — Canal de Denúncia de Direitos Autorais & Notice-and-Takedown (Marco Civil Art. 19/20 e LDA 9.610/98)
+- [ ] Public page /copyright-report with form (URL, titularity, proof, contact).
+- [ ] Backend quarantine pipeline with immutable audit log.
+- [ ] Immediate content quarantine upon formal notice.

@@ -244,16 +244,20 @@ const Dashboard = () => {
         cryptoMonthlyDca={0}
       />
 
-      {/* Balance Card */}
-      <Card className="bg-primary text-primary-foreground border-0 shadow-lg overflow-hidden relative">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-primary/80" />
+      {/* Balance Card (Unslop 9-Pass: Quiet Surface, Tabular Figures, Comparative Net Delta) */}
+      <Card className="bg-primary text-primary-foreground border-0 shadow-md overflow-hidden relative">
         <CardContent className="pt-6 pb-6 relative z-10">
-          <div className="flex items-center gap-2 mb-2">
-            <Wallet className="h-4 w-4 opacity-70" />
-           <span className="text-xs font-medium opacity-70 uppercase tracking-wider">Saldo Total</span>
-           <InfoButton helpId="total-balance" className="opacity-70 hover:opacity-100" />
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="flex items-center gap-2">
+              <Wallet className="h-4 w-4 opacity-75" />
+              <span className="text-xs font-medium opacity-80">Saldo Total Consolidado</span>
+              <InfoButton helpId="total-balance" className="opacity-70 hover:opacity-100" />
+            </div>
+            <span className="text-xs font-mono tabular-nums opacity-85">
+              {d ? '••••' : `Resultado no mês: ${monthIncome - monthExpense >= 0 ? '+' : ''}${formatCurrency(monthIncome - monthExpense, d)}`}
+            </span>
           </div>
-          <p className="text-4xl font-bold tracking-tight font-mono">{formatCurrency(totalBalance, d)}</p>
+          <p className="text-4xl font-bold tracking-tight font-mono tabular-nums">{formatCurrency(totalBalance, d)}</p>
 
           <div className="grid grid-cols-2 gap-3 mt-5">
             <div className="flex items-center gap-2.5 bg-primary-foreground/10 rounded-xl px-3 py-2.5">
@@ -261,8 +265,8 @@ const Dashboard = () => {
                 <ArrowUpRight className="h-4 w-4" />
               </div>
               <div>
-                <p className="text-[10px] font-medium opacity-60 uppercase tracking-wider">Receitas</p>
-                <p className="text-sm font-bold font-mono">{formatCurrency(monthIncome, d)}</p>
+                <p className="text-xs font-medium opacity-75">Receitas no período</p>
+                <p className="text-sm font-bold font-mono tabular-nums">{formatCurrency(monthIncome, d)}</p>
               </div>
             </div>
             <div className="flex items-center gap-2.5 bg-primary-foreground/10 rounded-xl px-3 py-2.5">
@@ -270,8 +274,8 @@ const Dashboard = () => {
                 <ArrowDownRight className="h-4 w-4" />
               </div>
               <div>
-                <p className="text-[10px] font-medium opacity-60 uppercase tracking-wider">Despesas</p>
-                <p className="text-sm font-bold font-mono">{formatCurrency(monthExpense, d)}</p>
+                <p className="text-xs font-medium opacity-75">Despesas no período</p>
+                <p className="text-sm font-bold font-mono tabular-nums">{formatCurrency(monthExpense, d)}</p>
               </div>
             </div>
           </div>
@@ -287,11 +291,11 @@ const Dashboard = () => {
             </div>
             <div>
               <p className="text-xs font-medium text-muted-foreground flex items-center gap-1">Fatura Atual <InfoButton helpId="credit-card-bill" /></p>
-              <p className="font-bold text-lg font-mono tracking-tight">{formatCurrency(currentBill, d)}</p>
+              <p className="font-bold text-lg font-mono tabular-nums tracking-tight">{formatCurrency(currentBill, d)}</p>
             </div>
           </div>
           <Button variant="ghost" size="sm" className="text-xs font-medium" onClick={() => navigate('/cards')}>
-            Ver →
+            Ver faturas
           </Button>
         </CardContent>
       </Card>
